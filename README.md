@@ -4,7 +4,7 @@ QuickAPI is a lightweight, Postman-style tool for sending HTTP requests and read
 
 It works the moment you open it: a **built-in sandbox server** answers requests right inside the browser, so first-time users can explore without installing anything.
 
-🔗 **Live demo:** https://YOUR-USERNAME.github.io/quickapi/ _(replace after enabling GitHub Pages)_
+🔗 **Live demo:** https://likhithkodali9.github.io/quickapi/
 
 ![QuickAPI demo](assets/demo.gif)
 
@@ -46,6 +46,17 @@ It works the moment you open it: a **built-in sandbox server** answers requests 
 - Empty, loading, success and error states for every panel
 - Accessible: real buttons and labels, visible focus rings, arrow-key tabs, good contrast, and reduced motion when your system asks for it
 
+## 📸 Screenshots
+
+| Light mode | Dark mode |
+|---|---|
+| ![Home](assets/screenshot-home.png) | ![Dark mode](assets/screenshot-dark.png) |
+
+| Code generator | Sample requests |
+|---|---|
+| ![Code generator](assets/screenshot-code.png) | ![Samples](assets/screenshot-samples.png) |
+
+<p align="center"><img src="assets/screenshot-mobile.png" width="520" alt="QuickAPI on a phone" /></p>
 
 ## ⌨️ Keyboard shortcuts
 
@@ -155,7 +166,7 @@ Everything you save stays in your own browser (localStorage). QuickAPI has no se
 
 ## 👤 Author
 
-**Your Name** · [GitHub](https://github.com/YOUR-USERNAME) · [LinkedIn](https://www.linkedin.com/in/YOUR-USERNAME)
+**Your Name** · [GitHub](https://github.com/LikhithKodali9) · [LinkedIn](https://www.linkedin.com/in/YOUR-LINKEDIN)
 
 ## 📄 License
 

@@ -225,7 +225,7 @@ python -m unittest -v
 ## Part 8: Put it on GitHub (Step 6)
 
 ### 1. Personalize it
-Search the project (VS Code: `Ctrl Shift F`) for **`Your Name`** and **`YOUR-USERNAME`** and replace them in `index.html` (in the shortcuts window and the author tag) and `README.md`.
+Search the project (VS Code: `Ctrl Shift F`) for **`Your Name`** and **`LikhithKodali9`** and replace them in `index.html` (in the shortcuts window and the author tag) and `README.md`.
 
 ### 2. Create the repository
 1. Go to https://github.com/new
@@ -241,7 +241,7 @@ git init
 git add .
 git commit -m "Initial commit: QuickAPI browser API tester"
 git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/quickapi.git
+git remote add origin https://github.com/LikhithKodali9/quickapi.git
 git push -u origin main
 ```
 
@@ -252,7 +252,7 @@ If Git asks for a password, GitHub needs a **personal access token** instead: Gi
 2. Under **Source**, pick **Deploy from a branch**
 3. Branch: **main**, folder: **/ (root)** → **Save**
 4. Wait 1–2 minutes and refresh. Your link appears at the top:
-   `https://YOUR-USERNAME.github.io/quickapi/`
+   `https://LikhithKodali9.github.io/quickapi/`
 
 GitHub Pages only serves the frontend (HTML, CSS, JS). The Flask backend runs on your own computer, and the built-in sandbox covers everyone else who visits your site.
 
