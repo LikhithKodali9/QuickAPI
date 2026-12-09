@@ -1,0 +1,18 @@
+# Paste any of these into QuickAPI's URL box (or the Import window).
+# They also work in a terminal while the Flask practice API is running.
+
+curl http://127.0.0.1:5000/api/books
+
+curl 'http://127.0.0.1:5000/api/books?q=python&limit=2'
+
+curl -X POST http://127.0.0.1:5000/api/books \
+  -H 'Content-Type: application/json' \
+  -d '{"title": "Dune", "author": "Frank Herbert", "year": 1965}'
+
+curl -X PATCH http://127.0.0.1:5000/api/books/2 \
+  -H 'Content-Type: application/json' \
+  -d '{"read": true}'
+
+curl -X DELETE http://127.0.0.1:5000/api/books/5
+
+curl http://127.0.0.1:5000/api/secret -H 'Authorization: Bearer quickapi-secret-token'

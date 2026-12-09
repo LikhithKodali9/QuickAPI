@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QuickAPI</title>
+  <meta name="claude:search" content="QuickAPI is a lightweight API tester that runs in the browser, similar to Postman or Insomnia. You build GET, POST, PUT, PATCH and DELETE requests with headers, query params, auth and a JSON body, send them and read the status, time, size and colour-coded JSON response. It keeps history, collections and environment variables, imports cURL and Postman collections, and turns any request into JavaScript, Python, Java or cURL code. It has a clean light and dark interface with a built-in sandbox API to practise on." />
+  <meta name="description" content="QuickAPI: a fast, friendly API tester that runs in your browser." />
+  <meta name="author" content="Your Name" />
+  <meta name="theme-color" content="#3d5afe" />
+
+  <!-- Fonts: Geist for text, Geist Mono for code. If they can't load, system fonts are used. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d5afe'/%3E%3Cpath d='M18 5 8 18h7l-2 9 11-14h-7z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Apply the saved theme before the page paints, so there is no flash. -->
+  <script>
+    try {
+      var t = localStorage.getItem('quickapi-theme');
+      if (!t && !document.documentElement.getAttribute('data-theme')) {
+        t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    } catch (e) { /* storage blocked: just use the default */ }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#url">Skip to the request URL</a>
+
+  <!-- ===================== TOP BAR ===================== -->
+  <header class="top">
+    <button class="icon-btn only-mobile" id="menuBtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+
+    <a class="brand" href="#" aria-label="QuickAPI home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M18 5 8 18h7l-2 9 11-14h-7z"/></svg>
+      </span>
+      <span class="brand-name">Quick<b>API</b></span>
+    </a>
+
+    <div class="env-picker" title="Active environment (Alt+E to manage)">
+      <span class="env-dot" aria-hidden="true"></span>
+      <label for="envSelect" class="sr-only">Environment</label>
+      <select id="envSelect"></select>
+      <button class="icon-btn small" id="envManageBtn" aria-label="Manage environments">
+        <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+      </button>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn ghost" id="samplesBtn">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.7z"/></svg>
+        <span class="hide-sm">Try a sample</span>
+      </button>
+      <button class="icon-btn" id="shortcutsBtn" aria-label="Keyboard shortcuts (?)" title="Keyboard shortcuts (?)">
+        <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode (Alt+T)" title="Toggle dark mode (Alt+T)">
+        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="side" id="sidebar" aria-label="Collections and history">
+      <div class="seg" role="tablist" aria-label="Sidebar view">
+        <button role="tab" id="tabCollections" aria-selected="true" aria-controls="sidePanel" data-side="collections">Collections</button>
+        <button role="tab" id="tabHistory" aria-selected="false" aria-controls="sidePanel" data-side="history">History</button>
+      </div>
+
+      <div class="side-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label for="sideSearch" class="sr-only">Search saved requests</label>
+        <input id="sideSearch" type="search" placeholder="Search requests" autocomplete="off" />
+      </div>
+
+      <div class="side-list" id="sidePanel" role="tabpanel" tabindex="-1"></div>
+
+      <div class="side-foot">
+        <button class="btn ghost small" id="newCollectionBtn">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Collection
+        </button>
+        <button class="btn ghost small" id="importBtn">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Import
+        </button>
+        <button class="btn ghost small" id="exportBtn">
+          <svg viewBox="0 0 24 24"><path d="M12 15V3m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Export
+        </button>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <!-- ===================== WORK AREA ===================== -->
+    <main class="work" id="main">
+      <!-- ---------- Request ---------- -->
+      <section class="pane req" aria-labelledby="reqName">
+        <div class="req-head">
+          <div class="req-title">
+            <label for="reqName" class="sr-only">Request name</label>
+            <input id="reqName" class="title-input" value="Untitled request" spellcheck="false" />
+            <span class="dirty" id="dirtyDot" title="Unsaved changes" hidden></span>
+          </div>
+          <div class="req-tools">
+            <button class="btn ghost small" id="newReqBtn" title="New request (Alt+N)">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="hide-sm">New</span>
+            </button>
+            <button class="btn ghost small" id="codeBtn" title="Generate code (Alt+C)">
+              <svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><span class="hide-sm">Code</span>
+            </button>
+            <button class="btn ghost small" id="saveBtn" title="Save (Ctrl+S). Shift+click or Ctrl+Shift+S saves a copy">
+              <svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/><path d="M8 3v5h7M8 21v-7h8v7"/></svg><span class="hide-sm">Save</span>
+            </button>
+          </div>
+        </div>
+
+        <form class="bar" id="reqForm" autocomplete="off">
+          <label for="method" class="sr-only">HTTP method</label>
+          <select id="method" class="method" data-m="GET">
+            <option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option>
+          </select>
+          <label for="url" class="sr-only">Request URL</label>
+          <input id="url" class="url" type="text" spellcheck="false" placeholder="Enter a URL, use {{baseUrl}}, or paste a cURL command" />
+          <button class="btn primary send" id="sendBtn" type="submit" title="Send (Ctrl+Enter)">
+            <span class="send-label">Send</span>
+            <svg class="send-icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </form>
+        <p class="url-hint" id="urlHint" aria-live="polite"></p>
+
+        <div class="tabs" role="tablist" aria-label="Request options" id="reqTabs">
+          <button role="tab" aria-selected="true" data-tab="params" id="t-params" aria-controls="p-params">Params <span class="count" id="cParams"></span></button>
+          <button role="tab" aria-selected="false" data-tab="headers" id="t-headers" aria-controls="p-headers">Headers <span class="count" id="cHeaders"></span></button>
+          <button role="tab" aria-selected="false" data-tab="body" id="t-body" aria-controls="p-body">Body <span class="count dot" id="cBody"></span></button>
+          <button role="tab" aria-selected="false" data-tab="auth" id="t-auth" aria-controls="p-auth">Auth <span class="count dot" id="cAuth"></span></button>
+        </div>
+
+        <div class="tab-panels">
+          <div role="tabpanel" id="p-params" aria-labelledby="t-params">
+            <p class="panel-note">Query parameters are added to the end of the URL, like <code>?q=java&amp;limit=5</code>. Editing here updates the URL, and the other way round.</p>
+            <div class="kv" id="paramsKv"></div>
+          </div>
+
+          <div role="tabpanel" id="p-headers" aria-labelledby="t-headers" hidden>
+            <p class="panel-note">Headers send extra information, like <code>Content-Type</code> or an API key. Start typing a name to see suggestions.</p>
+            <div class="kv" id="headersKv"></div>
+            <datalist id="headerNames">
+              <option value="Accept"><option value="Accept-Language"><option value="Authorization"><option value="Cache-Control"><option value="Content-Type"><option value="If-None-Match"><option value="X-API-Key"><option value="X-Request-ID">
+            </datalist>
+          </div>
+
+          <div role="tabpanel" id="p-body" aria-labelledby="t-body" hidden>
+            <div class="body-type" role="radiogroup" aria-label="Body type">
+              <label><input type="radio" name="bodyType" value="none" checked /> <span>None</span></label>
+              <label><input type="radio" name="bodyType" value="json" /> <span>JSON</span></label>
+              <label><input type="radio" name="bodyType" value="text" /> <span>Text</span></label>
+              <label><input type="radio" name="bodyType" value="form" /> <span>Form</span></label>
+              <span class="grow"></span>
+              <button type="button" class="btn ghost small" id="beautifyBtn" hidden>Beautify</button>
+            </div>
+            <div id="bodyNone" class="body-none">This request has no body. GET and DELETE usually don't need one. Pick <b>JSON</b> to send data with POST, PUT or PATCH.</div>
+            <div id="bodyEditorWrap" class="editor-wrap" hidden>
+              <label for="bodyEditor" class="sr-only">Request body</label>
+              <textarea id="bodyEditor" class="editor" spellcheck="false" placeholder='{ "title": "Dune", "author": "Frank Herbert" }'></textarea>
+              <p class="json-status" id="jsonStatus" aria-live="polite"></p>
+            </div>
+            <div id="bodyForm" class="kv" hidden></div>
+          </div>
+
+          <div role="tabpanel" id="p-auth" aria-labelledby="t-auth" hidden>
+            <div class="field">
+              <label for="authType">Type</label>
+              <select id="authType">
+                <option value="none">No auth</option>
+                <option value="bearer">Bearer token</option>
+                <option value="basic">Basic auth (username and password)</option>
+                <option value="apikey">API key</option>
+              </select>
+            </div>
+            <div class="auth-fields" id="authFields"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Response ---------- -->
+      <section class="pane res" aria-labelledby="resTitle" id="responsePane">
+        <div class="progress" id="progress" hidden><span></span></div>
+        <div class="res-head">
+          <h2 id="resTitle">Response</h2>
+          <div class="meta" id="resMeta" hidden>
+            <span class="status" id="resStatus" tabindex="0"></span>
+            <span class="chip" id="resTime" title="Time taken"></span>
+            <span class="chip" id="resSize" title="Size of the response body"></span>
+          </div>
+          <span class="grow"></span>
+          <div class="res-tools" id="resTools" hidden>
+            <button class="icon-btn small" id="copyResBtn" aria-label="Copy response body" title="Copy response body">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+            </button>
+            <button class="icon-btn small" id="downloadResBtn" aria-label="Download response body" title="Download response body">
+              <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="status-explain" id="statusExplain" hidden></p>
+
+        <div class="tabs res-tabs" role="tablist" aria-label="Response views" id="resTabs" hidden>
+          <button role="tab" aria-selected="true" data-rtab="pretty" id="rt-pretty">Pretty</button>
+          <button role="tab" aria-selected="false" data-rtab="raw" id="rt-raw">Raw</button>
+          <button role="tab" aria-selected="false" data-rtab="headers" id="rt-headers">Headers <span class="count" id="cResHeaders"></span></button>
+          <span class="grow"></span>
+          <div class="filter" id="filterWrap" title="Filter JSON with a path, like books[0].title or books[*].author">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>
+            <label for="jsonFilter" class="sr-only">Filter JSON by path</label>
+            <input id="jsonFilter" placeholder="Filter: books[*].title" spellcheck="false" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="res-body" id="resBody" tabindex="0" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================== DIALOGS ===================== -->
+
+  <!-- Save request -->
+  <dialog id="saveDialog" class="dlg" aria-labelledby="saveTitle">
+    <form method="dialog" id="saveForm">
+      <h3 id="saveTitle">Save request</h3>
+      <div class="field">
+        <label for="saveName">Request name</label>
+        <input id="saveName" required maxlength="80" />
+      </div>
+      <div class="field">
+        <label for="saveCollection">Collection</label>
+        <select id="saveCollection"></select>
+      </div>
+      <div class="field" id="newColField" hidden>
+        <label for="saveNewCol">New collection name</label>
+        <input id="saveNewCol" maxlength="60" placeholder="My API" />
+      </div>
+      <div class="dlg-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary" value="ok">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Code generator -->
+  <dialog id="codeDialog" class="dlg wide" aria-labelledby="codeTitle">
+    <div class="dlg-head">
+      <h3 id="codeTitle">Generate code</h3>
+      <button class="icon-btn small" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="dlg-sub">The same request, ready to paste into your own project.</p>
+    <div class="tabs code-tabs" role="tablist" aria-label="Language" id="codeTabs">
+      <button role="tab" data-lang="curl" aria-selected="true">cURL</button>
+      <button role="tab" data-lang="js" aria-selected="false">JavaScript</button>
+      <button role="tab" data-lang="python" aria-selected="false">Python</button>
+      <button role="tab" data-lang="java" aria-selected="false">Java</button>
+    </div>
+    <p class="code-note" id="codeNote" hidden></p>
+    <div class="code-box">
+      <button class="btn small copy-code" id="copyCodeBtn">Copy</button>
+      <pre class="code" id="codeOut" tabindex="0"></pre>
+    </div>
+  </dialog>
+
+  <!-- Environments -->
+  <dialog id="envDialog" class="dlg wide" aria-labelledby="envTitle">
+    <div class="dlg-head">
+      <h3 id="envTitle">Environments</h3>
+      <button class="icon-btn small" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="dlg-sub">Variables let you write <code>{{baseUrl}}/api/books</code> once and switch servers in one click. Changes save automatically.</p>
+    <div class="env-layout">
+      <div class="env-list" id="envList" role="listbox" aria-label="Environments"></div>
+      <div class="env-edit">
+        <div class="field">
+          <label for="envName">Name</label>
+          <input id="envName" maxlength="60" />
+        </div>
+        <div class="kv" id="envKv"></div>
+        <div class="dlg-actions spread">
+          <button class="btn danger ghost small" id="envDeleteBtn">Delete environment</button>
+          <button class="btn ghost small" id="envAddBtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> New environment</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Samples -->
+  <dialog id="samplesDialog" class="dlg wide" aria-labelledby="samplesTitle">
+    <div class="dlg-head">
+      <h3 id="samplesTitle">Try a sample request</h3>
+      <button class="icon-btn small" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="dlg-sub">Pick one to load it, then press <kbd>Send</kbd>. The practice API works right away in the built-in sandbox.</p>
+    <div id="samplesList" class="samples"></div>
+  </dialog>
+
+  <!-- Import -->
+  <dialog id="importDialog" class="dlg wide" aria-labelledby="importTitle">
+    <div class="dlg-head">
+      <h3 id="importTitle">Import</h3>
+      <button class="icon-btn small" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="dlg-sub">Paste a <b>QuickAPI export</b>, a <b>Postman collection</b> (v2.1) or a <b>cURL command</b>, or choose a .json file.</p>
+    <label class="drop" id="dropZone">
+      <input type="file" id="importFile" accept=".json,application/json,.txt" />
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      <span><b>Choose a file</b> or drop it here</span>
+    </label>
+    <label for="importText" class="sr-only">Paste import text</label>
+    <textarea id="importText" class="editor short" spellcheck="false" placeholder="…or paste JSON or a cURL command here"></textarea>
+    <div class="dlg-actions">
+      <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn primary" id="importGo">Import</button>
+    </div>
+  </dialog>
+
+  <!-- Export -->
+  <dialog id="exportDialog" class="dlg wide" aria-labelledby="exportTitle">
+    <div class="dlg-head">
+      <h3 id="exportTitle">Export</h3>
+      <button class="icon-btn small" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="dlg-sub">Your collections and environments as one JSON file. Import it on another computer, or commit it to your repo to share with teammates.</p>
+    <pre class="code export-pre" id="exportOut" tabindex="0"></pre>
+    <div class="dlg-actions">
+      <button class="btn ghost" id="exportCopy">Copy JSON</button>
+      <button class="btn primary" id="exportDownload">Download file</button>
+    </div>
+  </dialog>
+
+  <!-- Shortcuts -->
+  <dialog id="keysDialog" class="dlg" aria-labelledby="keysTitle">
+    <div class="dlg-head">
+      <h3 id="keysTitle">Keyboard shortcuts</h3>
+      <button class="icon-btn small" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <dl class="keys">
+      <dt><kbd>Ctrl</kbd> <kbd>Enter</kbd></dt><dd>Send the request</dd>
+      <dt><kbd>Ctrl</kbd> <kbd>S</kbd></dt><dd>Save the request</dd>
+      <dt><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>S</kbd></dt><dd>Save as a new copy</dd>
+      <dt><kbd>/</kbd></dt><dd>Jump to the URL box</dd>
+      <dt><kbd>Alt</kbd> <kbd>N</kbd></dt><dd>New request</dd>
+      <dt><kbd>Alt</kbd> <kbd>C</kbd></dt><dd>Generate code</dd>
+      <dt><kbd>Alt</kbd> <kbd>E</kbd></dt><dd>Manage environments</dd>
+      <dt><kbd>Alt</kbd> <kbd>T</kbd></dt><dd>Toggle dark mode</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Cancel a running request or close a window</dd>
+      <dt><kbd>?</kbd></dt><dd>Show this list</dd>
+    </dl>
+    <p class="dlg-sub">On a Mac, use <kbd>⌘</kbd> instead of <kbd>Ctrl</kbd> and <kbd>⌥</kbd> for <kbd>Alt</kbd>.</p>
+    <p class="credit">QuickAPI, made by Your Name · <a href="https://github.com/YOUR-USERNAME/quickapi" target="_blank" rel="noopener">Source on GitHub</a></p>
+  </dialog>
+
+  <!-- Generic ask / confirm (the browser's prompt() and confirm() are not used, so this works everywhere) -->
+  <dialog id="askDialog" class="dlg" aria-labelledby="askTitle">
+    <form method="dialog" id="askForm">
+      <h3 id="askTitle"></h3>
+      <p class="dlg-sub" id="askText"></p>
+      <div class="field" id="askField">
+        <label for="askInput" class="sr-only">Value</label>
+        <input id="askInput" maxlength="80" />
+      </div>
+      <div class="dlg-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary" id="askOk" value="ok">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <!-- Scripts: order matters, each file adds to the shared "QA" object. -->
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/http.js"></script>
+  <script src="js/importers.js"></script>
+  <script src="js/codegen.js"></script>
+  <script src="js/viewer.js"></script>
+  <script src="js/samples.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

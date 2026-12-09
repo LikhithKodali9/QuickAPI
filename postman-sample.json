@@ -1,0 +1,35 @@
+{
+  "info": {
+    "name": "Postman sample: Books",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Books",
+      "item": [
+        { "name": "List books", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/books?limit=3" } } },
+        {
+          "name": "Create book",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Refactoring\",\n  \"author\": \"Martin Fowler\",\n  \"year\": 1999\n}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "{{baseUrl}}/api/books" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Secret",
+      "request": {
+        "method": "GET",
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+        "url": { "raw": "{{baseUrl}}/api/secret" }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "mock://practice" },
+    { "key": "token", "value": "quickapi-secret-token" }
+  ]
+}
