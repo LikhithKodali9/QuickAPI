@@ -241,7 +241,7 @@ git init
 git add .
 git commit -m "Initial commit: QuickAPI browser API tester"
 git branch -M main
-git remote add origin https://github.com/LikhithKodali9/quickapi.git
+git remote add origin https://github.com/LikhithKodali9/QuickAPI.git
 git push -u origin main
 ```
 

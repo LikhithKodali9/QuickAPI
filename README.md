@@ -4,7 +4,7 @@ QuickAPI is a lightweight, Postman-style tool for sending HTTP requests and read
 
 It works the moment you open it: a **built-in sandbox server** answers requests right inside the browser, so first-time users can explore without installing anything.
 
-🔗 **Live demo:** https://likhithkodali9.github.io/quickapi/
+🔗 **Live demo:** https://likhithkodali9.github.io/QuickAPI/
 
 ![QuickAPI demo](assets/demo.gif)
 
