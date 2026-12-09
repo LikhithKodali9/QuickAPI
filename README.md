@@ -46,17 +46,6 @@ It works the moment you open it: a **built-in sandbox server** answers requests 
 - Empty, loading, success and error states for every panel
 - Accessible: real buttons and labels, visible focus rings, arrow-key tabs, good contrast, and reduced motion when your system asks for it
 
-## 📸 Screenshots
-
-| Light mode | Dark mode |
-|---|---|
-| ![Home](assets/screenshot-home.png) | ![Dark mode](assets/screenshot-dark.png) |
-
-| Code generator | Sample requests |
-|---|---|
-| ![Code generator](assets/screenshot-code.png) | ![Samples](assets/screenshot-samples.png) |
-
-<p align="center"><img src="assets/screenshot-mobile.png" width="520" alt="QuickAPI on a phone" /></p>
 
 ## ⌨️ Keyboard shortcuts
 
